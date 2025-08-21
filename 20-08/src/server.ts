@@ -1,7 +1,7 @@
 import "reflect-metadata";
 import express, { Application } from "express";
-import { AppDataSource } from "./config/data-source";import router from "./routers"; // Importe o router diretamente de "./routes"
-import routers from "./routers";
+import { AppDataSource } from "./config/data-source"; // Importe o router diretamente de "./routes"
+import router from "./routers";
 
 const app: Application = express();
 const PORTA: number = 3000;
@@ -13,7 +13,7 @@ app.use(express.json());
 AppDataSource.initialize()
     .then(() => {
         console.log("📦 Banco conectado com sucesso");
-        app.use(routers);
+        app.use(router);
 
         app.listen(PORTA, () => {
             console.log(`🚀 Servidor rodando na porta ${PORTA}`);
